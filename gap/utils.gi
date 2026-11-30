@@ -1,5 +1,3 @@
-
-
 InstallGlobalFunction(QGNAG_PrepareDecomposition, function(record_data_decomp)
     local rec_info, 
           rec_info_to_zero, 
@@ -66,7 +64,6 @@ InstallGlobalFunction(QGNAG_EquivalenceClosure, function( data )
     od;
     return Filtered(classes, c -> IsBound(c));
 end);
-
 
 InstallGlobalFunction(QGNAG_QuantumPolsToBlocks, function( data_quantum_pols_eval )
     local n,

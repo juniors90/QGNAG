@@ -35,8 +35,3 @@ DeclareGlobalFunction( "QGNAG_SaveQPToLaTeX" );
 DeclareGlobalFunction( "QGNAG_LoadQuantumCharactersToLaTeX" );
 DeclareGlobalFunction( "QGNAG_QuantumPolynomialsToRecord" );
 DeclareGlobalFunction( "QGNAG_EvaluateQuantumPolynomialsRecord" );
-# ------------------------ Block Clasification --------------------------------------- #
-DeclareGlobalFunction( "QGNAG_ClassifySimplesIntoBlocks" );
-DeclareGlobalFunction( "QGNAG_ClassifySimplesIntoBlocksContiguous" );
-DeclareGlobalFunction( "QGNAG_LoadBlockClassificationToLaTeX" );
-DeclareGlobalFunction( "QGNAG_LoadAllTPolynomialsToLaTeX" );

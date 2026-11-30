@@ -33,7 +33,6 @@ end)( [ "QGNAG_CHECKS",
          "QGNAG_ChecksSummary",
          "QGNAG_FileContains",
          "QGNAG_CountInFile",
-         "QGNAG_IndexVarChars",
          "QGNAG_PrintQuantumPolynomials",
          "QGNAG_GraphFromQuantumPols",
          "QGNAG_DecompositionFromNegativeDegreeToZero",
@@ -95,12 +94,8 @@ DeclareGlobalFunction( "QGNAG_CountInFile" );
 ##  Weights and quantum polynomials
 #############################################################################
 
-#! @Description
-#!  Index of the weight at the highest degree of a decomposition <A>rec_info</A>
-#!  (a record whose components are the degrees; each one is a list of pairs [ multiplicity, index ]).
-#! @Arguments rec_info
-#! @Returns a positive integer
-DeclareGlobalFunction( "QGNAG_IndexVarChars" );
+
+
 
 #! @Description
 #!  Prints, in LaTeX, the relations  eps_p = sum_q t_{p,q} nu_q  for p = 1, ..., Length( <A>epsilon_and_coeffs</A> ).
@@ -158,13 +153,6 @@ DeclareGlobalFunction( "QGNAG_HilbertSeriesCoefficients" );
 #!  Same as <C>QGNAG_HilbertSeriesCoefficients</C>, keeping only the pairs with degree &lt;= 0.
 #! @Arguments data_record_data_decomp, degreeofreps
 DeclareGlobalFunction( "QGNAG_HilbertSeriesNegativePart" );
-
-#! @Description
-#!  <A>L</A> is a list of pairs [ coefficient, degree ] sorted by degree: true iff the coefficients read the same
-#!  forwards and backwards.
-#! @Arguments L
-#! @Returns true or false
-DeclareGlobalFunction( "QGNAG_IsPal" );
 
 #! @Description
 #!  For each simple module (same order as <C>QGNAG_HilbertSeriesCoefficients</C>), true iff its full Hilbert

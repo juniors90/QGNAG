@@ -1,33 +1,102 @@
+#
+# payndormic.gi
+#
+
 #############################################################################
 ##
-#F  QGNAG_HilbertSectionToLaTeX( <filename>, <data_rec_info>, <names>,
-##                               <degreeofreps>, <pals> )
+#F  QGNAG_HilbertSectionToLaTeX( <filename>, <data_record_data_decomp>, <names>,
+##                               <SimplesMn> [ : families := <list> ] )
 ##
 ##  Writes to <filename> the subsection "Hilbert series" of the paper:
 ##  the Lemma with Lambda_L and Lambda_V and the Proposition with the
 ##  Hilbert series of L(lambda) for the remaining weights, grouped by family
-##  (tau, rho, chi, eta) and by equal series.
+##  and by equal series.
 ##
-##  <data_rec_info>[i] is the record of the weight i (in the order of the
-##  enumeration, i.e. already permuted by tau): its components are the
-##  negative degrees (as strings) and each one holds a list of pairs
-##  [ multiplicity, index of the simple module ].  This is what
-##  Permuted( List( data_record_data_decomp, QGNAG_PrepareDecomposition ), tau )
-##  returns.  <names>[i] is the LaTeX name of the module i (SimpleNames) and
-##  <degreeofreps>[i] its dimension.  <pals> is the list of booleans returned by
-##  QGNAG_HilbertSeriesIsPalindromic( data_record_data_decomp, degreeofreps ):
-##  pals[i] = true if H(lambda_i) is palindromic (same order as <names>).
+##  <data_record_data_decomp>[i] is the decomposition data of the weight i, as
+##  returned by QGNAG_SimpleVermaModuleDecomposition.  <names>[i] is the LaTeX
+##  name of the simple module i (SimpleNames) and <SimplesMn> is the list of
+##  the simple modules.  The function computes by itself:
+##    degreeofreps  the dimensions, DegreeOfRepresentation( SimplesMn[i].simple );
+##    tau           QGNAG_PermutationVarChars( <data_record_data_decomp> );
+##    data_rec_info Permuted( List( <data_record_data_decomp>,
+##                                  QGNAG_PrepareDecomposition ), tau ).
+##                  data_rec_info[i] is the record of the weight i: its
+##                  components are the negative degrees (as strings) and each
+##                  one holds a list of pairs [ multiplicity, index of the
+##                  simple module ];
+##    pals          QGNAG_HilbertSeriesIsPalindromic( <data_record_data_decomp>,
+##                  degreeofreps ); pals[i] = true if H(lambda_i) is palindromic.
 ##
 ##  Lambda_L = weights whose L(lambda) lives in one degree.
 ##  Lambda_V = weights whose L(lambda) has all the degrees (simple Verma).
 ##  Groups are ordered by their first weight; weights inside a group by
-##  position.  Returns a record with the data of the section.
+##  position.
 ##
-InstallGlobalFunction(QGNAG_HilbertSectionToLaTeX, function( filename, data_rec_info, names, degreeofreps, pals )
-    local nW, series, dims, n_top, Lambda_L, Lambda_V, rest, palindromic, notpal,
-          FamilyOf, SeriesToString, SetToString, Roman, out, Emit,
-          familydata, f, fam, sym, style, with_subset, all_in_fam, members, groups,
-          pos, i, k, g, lambdaset, excluded, chunks, result;
+##  Families.  The Proposition is organized by families of weights.  The option
+##  families is a list with one entry [ id, symbol, style, with_subset ] or
+##  [ id, symbol, style, with_subset, match ] for each family, in the order in
+##  which they are written:
+##    id           name of the family (a component of the result);
+##    symbol       used in Lambda_<symbol>;
+##    style        "A" writes the series of each group in a displayed formula,
+##                 "B" in an align* environment;
+##    with_subset  if true, style "A" adds \subset Lambda_<symbol>' to each group;
+##    match        a weight belongs to the first family whose match string occurs
+##                 in its name (by default match = symbol).
+##  By default the families are those of the tetrahedron: tau, rho, chi and eta.
+##
+##  Returns a record with the data of the section: L, V, groups, dims,
+##  palindromic (true if all the series are palindromic) and pals.
+##
+InstallGlobalFunction(QGNAG_HilbertSectionToLaTeX, function( filename, data_record_data_decomp, names, SimplesMn )
+    local nW, 
+          series, 
+          dims, 
+          n_top, 
+          Lambda_L, 
+          Lambda_V, 
+          rest, 
+          palindromic, 
+          notpal,
+          FamilyOf, 
+          SeriesToString, 
+          SetToString, 
+          RomanOf, 
+          out, 
+          Emit,
+          familydata, 
+          f, 
+          fam, 
+          sym, 
+          style, 
+          with_subset, 
+          all_in_fam, 
+          members, 
+          groups,
+          pos, 
+          i, 
+          k, 
+          g, 
+          lambdaset, 
+          excluded, 
+          chunks,
+          pals,
+          degreeofreps,
+          data_rec_info,
+          tau,
+          result;
+
+          
+    degreeofreps  := List( SimplesMn, s -> DegreeOfRepresentation( s.simple ) );;
+    tau           := QGNAG_PermutationVarChars(data_record_data_decomp);;
+    data_rec_info := Permuted( List( data_record_data_decomp, QGNAG_PrepareDecomposition ), tau );;
+    pals          := QGNAG_HilbertSeriesIsPalindromic( data_record_data_decomp, degreeofreps );;
+
+    familydata := ValueOption( "families" );
+    if familydata = fail then
+        familydata := [ [ "tau", "\\tau", "A", true ], [ "rho", "\\rho", "A", false ],
+                        [ "chi", "\\chi", "A", false ], [ "eta", "\\eta", "B", false ] ];
+    fi;
 
     nW := Length( data_rec_info );
     if Length( names ) <> nW or Length( degreeofreps ) <> nW or Length( pals ) <> nW then
@@ -58,12 +127,13 @@ InstallGlobalFunction(QGNAG_HilbertSectionToLaTeX, function( filename, data_rec_
     fi;
 
     FamilyOf := function( name )
-        if PositionSublist( name, "\\tau" ) <> fail then return "tau";
-        elif PositionSublist( name, "\\rho" ) <> fail then return "rho";
-        elif PositionSublist( name, "\\chi" ) <> fail then return "chi";
-        elif PositionSublist( name, "\\eta" ) <> fail then return "eta";
-        fi;
-        Error( "unknown family in the name ", name );
+        local fd, m;
+        for fd in familydata do
+            m := fd[ Length( fd ) ];
+            if Length( fd ) = 4 then m := fd[2]; fi;
+            if PositionSublist( name, m ) <> fail then return fd[1]; fi;
+        od;
+        Error( "unknown family in the name ", name, "; the families are ", List( familydata, fd -> fd[1] ) );
     end;
 
     SeriesToString := function( s )
@@ -87,7 +157,19 @@ InstallGlobalFunction(QGNAG_HilbertSectionToLaTeX, function( filename, data_rec_
         return Concatenation( "\\{", JoinStringsWithSeparator( List( positions, i -> names[i] ), ", " ), "\\}" );
     end;
 
-    Roman := [ "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi" ];
+    RomanOf := function( k )
+        local values, symbols, s, j;
+        values  := [ 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 ];
+        symbols := [ "m", "cm", "d", "cd", "c", "xc", "l", "xl", "x", "ix", "v", "iv", "i" ];
+        s := "";
+        for j in [ 1 .. Length( values ) ] do
+            while k >= values[j] do
+                Append( s, symbols[j] );
+                k := k - values[j];
+            od;
+        od;
+        return s;
+    end;
 
     out := OutputTextFile( filename, false );
     SetPrintFormattingStatus( out, false );
@@ -115,9 +197,7 @@ InstallGlobalFunction(QGNAG_HilbertSectionToLaTeX, function( filename, data_rec_
 
     # ------------------------------------------------------------------ proposition
     Emit( "\\begin{proposition}\\label{pro:verma-simple}\n\tThe following holds.\n\t\\begin{enumerate}[leftmargin=*]\n" );
-    familydata := [ [ "tau", "\\tau", "A", true ], [ "rho", "\\rho", "A", false ],
-                    [ "chi", "\\chi", "A", false ], [ "eta", "\\eta", "B", false ] ];
-    result := rec( L := Lambda_L, V := Lambda_V, groups := rec(), dims := dims, palindromic := palindromic );
+    result := rec( L := Lambda_L, V := Lambda_V, groups := rec(), dims := dims, palindromic := palindromic, pals := pals );
     for f in familydata do
         fam := f[1];  sym := f[2];  style := f[3];  with_subset := f[4];
         all_in_fam := Filtered( [ 1 .. nW ], i -> FamilyOf( names[i] ) = fam );
@@ -147,13 +227,13 @@ InstallGlobalFunction(QGNAG_HilbertSectionToLaTeX, function( filename, data_rec_
         for k in [ 1 .. Length( groups ) ] do
             g := groups[k];
             if style = "A" then
-                Emit( Concatenation( "\t\t\t\\item[(", Roman[k], ")] If $\\lambda\\in", SetToString( g ) ) );
+                Emit( Concatenation( "\t\t\t\\item[(", RomanOf( k ), ")] If $\\lambda\\in", SetToString( g ) ) );
                 if with_subset then Emit( Concatenation( "   \\subset\\Lambda_", sym, "'" ) ); fi;
                 Emit( "$, then\n" );
                 Emit( Concatenation( "\t\t\t\\[\n\t\t\t\\H(\\lambda)=", SeriesToString( series[ g[1] ] ),
                                      ", \\quad \\dim \\L(\\lambda)=", String( dims[ g[1] ] ), ".\n\t\t\t\\]\n" ) );
             else
-                Emit( Concatenation( "\t\t\t\\item[(", Roman[k], ")] If $\\lambda\\in ", SetToString( g ),
+                Emit( Concatenation( "\t\t\t\\item[(", RomanOf( k ), ")] If $\\lambda\\in ", SetToString( g ),
                                      "$, then $\\dim \\L(\\lambda)=", String( dims[ g[1] ] ), "$,\n" ) );
                 Emit( Concatenation( "\t\t\t\\begin{align*}\n\t\t\t\t\\H(\\lambda)&=", SeriesToString( series[ g[1] ] ),
                                      ".\n\t\t\t\\end{align*}\n" ) );
