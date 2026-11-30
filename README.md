@@ -62,8 +62,8 @@ All the GAP files used for our computations are stored in the [`gap`](gap) direc
 |---|---|
 | [`affinedouble.gi`](gap/affinedouble.gi) | Computes the Gröbner basis for the Nichols algebra $\mathfrak{B}(\mathrm{Aff}(4,\omega),-1)$. |
 | [`fusion.gi`](gap/fusion.gi) | Computes the fusion rules of the simple $\mathcal{D}(G)$-modules $\lambda\in\Lambda$. |
-| [`socle.gi`](gap/socle.gi) | Defines the Verma module $V(\lambda)$ and computes the socle $S(\lambda)\subset V(\lambda)$. It also calculates $\dim S(\lambda)$, determines the characters $\operatorname{char} S(\lambda)$ and defines the top-to-bottom permutation $p\colon\Lambda\to\Lambda$. It also computes its Hilbert series $\widetilde{H}(\lambda)$ and checks whether it is palindromic. |
-| `quantumpols.gi` *(in progress)* | Expresses the Verma characters $\operatorname{char} V(\mu)$ in terms of the irreducible characters $\operatorname{char} L(\lambda)$, $\lambda,\mu\in\Lambda$. It also inverts this relation, expressing $\operatorname{char} L(\lambda)$ as a combination of the $\operatorname{char} V(\mu)$. |
+| [`socle.gi`](gap/socle.gi) | Defines the Verma module $V(\lambda)$ and computes the socle $S(\lambda)\subset V(\lambda)$. It also calculates $\dim S(\lambda)$, determines the characters $\mathrm{char}\,S(\lambda)$ and defines the top-to-bottom permutation $p\colon\Lambda\to\Lambda$. It also computes its Hilbert series $\widetilde{H}(\lambda)$ and checks whether it is palindromic. |
+| [`quantumpols.gi`](gap/quantumpols.gi) | Expresses the Verma characters $\mathrm{char}\,V(\mu)$ in terms of the irreducible characters $\mathrm{char}\,L(\lambda)$, $\lambda,\mu\in\Lambda$. It also inverts this relation, expressing $\mathrm{char}\,L(\lambda)$ as a combination of the $\mathrm{char}\,V(\mu)$. |
 | [`braided.gi`](gap/braided.gi) | Checks if $p$ is compatible with the fusion rules in $\mathrm{Rep}\,\mathcal{D}(G)$. |
 | [`blocks.gi`](gap/blocks.gi) | Defines an equivalence relation between the weights and splits the category $\mathrm{Rep}\,\mathcal{D}(G)$ into blocks. |
 
