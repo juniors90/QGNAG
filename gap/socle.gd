@@ -177,5 +177,20 @@ DeclareGlobalFunction( "QGNAG_IndexVarChars" );
 # Computes the permutation induced by tensoring with the module in the
 # top degree of the Nichols algebra.
 # ==============================================================================
-
 DeclareGlobalFunction("QGNAG_TopDegreeTensorPermutation");
+
+
+DeclareGlobalFunction( "QGNAG_HilbertSectionToLaTeX" );;
+
+# ==============================================================================
+# "QGNAG_WriteCharAndHilbertTeX"
+# ==============================================================================#! @Description
+#!  For each weight writes to <A>filename</A> a <C>\subsubsection{$L...$}</C> with its character (the decomposition of
+#!  L(lambda) into simple modules, by degree), its Hilbert series and its dimension.
+#!  <A>data_rec_info</A>[i] is the record of the weight i permuted by tau, <A>names</A> the LaTeX names (SimpleNames),
+#!  <A>degreeofreps</A> the dimensions. If <A>filtered</A> is true the weights of Lambda_L and Lambda_V are skipped.
+#!  If <A>underline</A> is true the simple modules of the character are written as \underline{k} (their position),
+#!  otherwise with their names. Uses <C>QGNAG_ExtractTuple</C> for the name of L.
+#! @Arguments filename, data_rec_info, names, degreeofreps, filtered, underline
+#! @Returns a record with the components written and excluded
+DeclareGlobalFunction( "QGNAG_WriteCharAndHilbertTeX" );
