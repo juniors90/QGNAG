@@ -152,7 +152,7 @@ Each `.gi` file (implementation) comes with a `.gd` file (declarations and docum
 - Functions are declared in a `.gd` file with `DeclareGlobalFunction` and implemented in the matching `.gi` file with `InstallGlobalFunction`. The notebooks only call functions.
 - The documentation is written in the `#!` comments of the `.gd` files and built with [AutoDoc](https://docs.gap-system.org/pkg/autodoc/doc/chap0.html).
 
-## Documentation
+## Documentation (in progress)
 
 The manual is generated from the `.gd` files. To build it locally:
 
