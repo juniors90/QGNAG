@@ -55,7 +55,7 @@ The build stops with an error if QGNAG cannot be loaded, so a finished build mea
 docker run --rm -it -p 8888:8888 qgnag jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser
 ```
 
-Jupyter prints a link with a token. Open it in your browser and go to `qgnag/examples/TETRAHEDRON/KAZHDANLUSZTIG/unified/`.
+Jupyter prints a link with a token. Open it in your browser and go to `qgnag/examples/paper/QuantumGroup.ipynb`.
 
 **Or work in a GAP session:**
 
